@@ -235,7 +235,9 @@ class CrashMonitor {
     // Track clicks
     document.addEventListener('click', (event) => {
       const target = event.target as HTMLElement;
-      const action = `Click: ${target.tagName}${target.className ? '.' + target.className.split(' ').join('.') : ''}${target.id ? '#' + target.id : ''}`;
+      // className is SVGAnimatedString (no .split) on SVG elements — use the attribute
+      const classAttr = target.getAttribute?.('class') || '';
+      const action = `Click: ${target.tagName}${classAttr ? '.' + classAttr.split(' ').join('.') : ''}${target.id ? '#' + target.id : ''}`;
       this.addUserAction(action);
     });
 

@@ -10,7 +10,9 @@ async def get_revenue_summary(property_id: str, tenant_id: str) -> Dict[str, Any
     """
     Fetches revenue summary, utilizing caching to improve performance.
     """
-    cache_key = f"revenue:{property_id}" ## TODO: potentional bug as it shares the same cache key for different tenants
+    # Key must be tenant-scoped: property ids are only unique per tenant,
+    # a bare property_id key leaks one tenant's cached revenue to another.
+    cache_key = f"revenue:{tenant_id}:{property_id}"
     
     # Try to get from cache
     cached = await redis_client.get(cache_key)

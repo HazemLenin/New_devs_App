@@ -4,6 +4,10 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 COPY . .
+# Vite bakes import.meta.env.* into the bundle at build time, so the
+# backend URL must arrive as a build arg — runtime env on nginx is too late.
+ARG VITE_BACKEND_URL=http://localhost:8000
+ENV VITE_BACKEND_URL=$VITE_BACKEND_URL
 RUN npm run build
 
 # Production stage

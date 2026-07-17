@@ -21,6 +21,9 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        # Baked into the bundle at build time; code reads VITE_BACKEND_URL
+        - VITE_BACKEND_URL=http://localhost:8000
     ports:
       - "3000:80" # Mapping internal 80 (nginx) to 3000
     environment:
